@@ -1,0 +1,769 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2566">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Top Golf Courses in Victoria, Australia&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Inter:wght@300;400;500;600&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--fairway: #1a3a24;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--rough: <span class="Apple-converted-space">  </span>#2d5a3d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--sand:<span class="Apple-converted-space">    </span>#e8dcc8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--flag:<span class="Apple-converted-space">    </span>#c8a84b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--sky: <span class="Apple-converted-space">    </span>#f5f2ec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text:<span class="Apple-converted-space">    </span>#1c1c1c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted: <span class="Apple-converted-space">  </span>#6b6659;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--white: <span class="Apple-converted-space">  </span>#ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--sky);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── HEADER ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 48px 24px 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: repeating-linear-gradient(135deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transparent 1px, transparent 40px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.flag-stripe {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 3px; height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(1.9rem, 5vw, 3.4rem);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 900;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header h1 span { color: var(--flag); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header p {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: rgba(255,255,255,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.04em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.source-tag {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(200,168,75,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(200,168,75,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.72rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.1em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 5px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── SEARCH BAR ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-wrap {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 660px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 36px auto 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-box {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 2px solid var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-box:focus-within { border-color: var(--flag); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-box svg { color: var(--muted); flex-shrink: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-box input {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-box input::placeholder { color: #aaa; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#clear-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: none; border: none; cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted); font-size: 1.2rem; padding: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-count {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.no-results {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 40px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── TAB SWITCHER (mobile) ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tab-switcher {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 660px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 24px auto 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tab-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 2px solid var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tab-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── COLUMNS LAYOUT ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.columns-wrap {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 1260px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 32px auto 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 20px 80px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: start;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.column {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 2px 12px rgba(0,0,0,0.07);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px 22px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 2px solid var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-header h2 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-header .col-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.1em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 3px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-header .badge-private {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(26,58,36,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-header .badge-public {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(200,168,75,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #8a6c1a;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── REGION LABEL inside column ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.region-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.65rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.14em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 18px 22px 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── COURSE ROW ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 11px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: inherit;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: background 0.12s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid #f0ece3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course:last-of-type { border-bottom: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course:hover { background: #f7f3ea; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course:hover .course-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--rough);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: underline;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration-color: var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rank {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-width: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: right;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rank-divider {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 1px; height: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course-info { flex: 1; min-width: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.97rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--fairway);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course-loc {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.72rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ext-icon {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: opacity 0.12s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course:hover .ext-icon { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* top-5 gold highlight */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course.top5 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(200,168,75,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-left: 3px solid var(--flag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-left: 19px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* hidden by search */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.course.hidden { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.region-label.hidden { display: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── FOOTER ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px 20px 48px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--sand);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer a { color: var(--rough); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── RESPONSIVE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 720px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab-switcher { display: flex; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.columns-wrap { grid-template-columns: 1fr; gap: 0; padding: 16px 12px 60px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.column { border-radius: 8px; margin-bottom: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.column.mobile-hidden { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flag-stripe"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Top Golf Courses&lt;br&gt;in &lt;span&gt;Victoria&lt;/span&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Ranked in Australia's Top 100 · 2024 / 2025&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="source-tag"&gt;Australian Golf Digest Rankings&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- SEARCH --&gt;</p>
+<p class="p1">&lt;div class="search-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="search-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;circle cx="11" cy="11" r="8"/&gt;&lt;line x1="21" y1="21" x2="16.65" y2="16.65"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="search-input" placeholder="Search courses, regions, locations…" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="clear-btn" title="Clear"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="search-count" id="search-count"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- MOBILE TAB SWITCHER --&gt;</p>
+<p class="p1">&lt;div class="tab-switcher"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="tab-btn active" data-tab="private"&gt;🔒 Private&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="tab-btn" data-tab="public"&gt;🌿 Public Access&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- COLUMNS --&gt;</p>
+<p class="p1">&lt;div class="columns-wrap"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ══════════════ PRIVATE COLUMN ══════════════ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="column" id="col-private"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="col-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Private Courses&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="col-badge badge-private"&gt;Members &amp;amp; invited guests only&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.royalmelbourne.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Royal Melbourne Golf Club West" data-loc="Black Rock Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#2&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Royal Melbourne GC (West)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Black Rock · MacKenzie design, 1926&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.kingstonheath.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Kingston Heath Golf Club" data-loc="Cheltenham Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#3&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Kingston Heath Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cheltenham · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.victoriagolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Victoria Golf Club" data-loc="Cheltenham Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#10&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Victoria Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cheltenham · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.metropolitangolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The Metropolitan Golf Club" data-loc="South Oakleigh Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#11&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The Metropolitan Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;South Oakleigh · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.yarrayarragolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Yarra Yarra Golf Club" data-loc="Bentleigh East Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#27&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Yarra Yarra Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Bentleigh East · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.woodlandsgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Woodlands Golf Club" data-loc="Mordialloc Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#24&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Woodlands Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Mordialloc · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.royalmelbourne.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Royal Melbourne Golf Club East" data-loc="Black Rock Melbourne Sandbelt"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#8&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Royal Melbourne GC (East)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Black Rock · Melbourne Sandbelt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.springvalleygolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Spring Valley Golf Club" data-loc="Wheelers Hill Melbourne"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#54&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Spring Valley Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Wheelers Hill · Melbourne&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.riverdalegolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Riversdale Golf Club" data-loc="Camberwell Melbourne"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#92&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Riversdale Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Camberwell · Melbourne&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;Mornington Peninsula&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.peninsulakingswood.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Peninsula Kingswood Country Golf Club North" data-loc="Frankston Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#5&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Peninsula Kingswood CGC (North)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Frankston · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.peninsulakingswood.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Peninsula Kingswood Country Golf Club South" data-loc="Frankston Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#15&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Peninsula Kingswood CGC (South)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Frankston · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.portseagolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Portsea Golf Club" data-loc="Portsea Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#49&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Portsea Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Portsea · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.sorrentogolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Sorrento Golf Club" data-loc="Sorrento Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#56&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Sorrento Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Sorrento · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.rosebudgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Rosebud Golf Club North" data-loc="Rosebud Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#67&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Rosebud Golf Club (North)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Rosebud · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;South West Coast&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.portfairygolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Port Fairy Golf Links" data-loc="Port Fairy South West Coast"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#50&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Port Fairy Golf Links&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Port Fairy · South West Coast&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.warrnamboolGolfClub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Warrnambool Golf Club" data-loc="Warrnambool South West Coast"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#93&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Warrnambool Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Warrnambool · South West Coast&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;Melbourne Metro&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.sanctuarylakesgolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Sanctuary Lakes Golf Club" data-loc="Point Cook Melbourne West"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#74&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Sanctuary Lakes Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Point Cook · Melbourne West&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.blackbullgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Black Bull Golf Club" data-loc="Pakenham Outer East Melbourne"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#75&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Black Bull Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Pakenham · Outer East Melbourne&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.theheritagegolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The Heritage Golf Country Club Henley" data-loc="Chirnside Park Yarra Valley"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#77&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The Heritage G&amp;amp;CC (Henley)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Chirnside Park · Yarra Valley&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.settlersrun.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Settlers Run Golf Country Club" data-loc="Cranbourne North Melbourne"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#79&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Settlers Run G&amp;amp;CC&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cranbourne North · Melbourne&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.theheritagegolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The Heritage Golf Country Club St John" data-loc="Chirnside Park Yarra Valley"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#85&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The Heritage G&amp;amp;CC (St John)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Chirnside Park · Yarra Valley&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;!-- /col-private --&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ══════════════ PUBLIC COLUMN ══════════════ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="column" id="col-public"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="col-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Public Access Courses&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="col-badge badge-public"&gt;Open to all golfers — book online&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;Mornington Peninsula&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The National Golf Club Moonah" data-loc="Cape Schanck Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#12&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The National GC (Moonah)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cape Schanck · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The National Golf Club Gunnamatta" data-loc="Cape Schanck Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#16&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The National GC (Gunnamatta)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cape Schanck · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The National Golf Club Old Course" data-loc="Cape Schanck Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#19&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The National GC (Old)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cape Schanck · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course top5" href="https://www.standrewsbeach.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="St Andrews Beach Golf Course" data-loc="Fingal Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#25&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;St Andrews Beach Golf Course&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Fingal · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.thedunes.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="The Dunes Golf Links" data-loc="Rye Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#26&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;The Dunes Golf Links&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Rye · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.moonahlinks.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Moonah Links Golf Club Legends Course" data-loc="Fingal Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#45&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Moonah Links GC (Legends)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Fingal · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.moonahlinks.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Moonah Links Golf Club Open Course" data-loc="Fingal Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#48&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Moonah Links GC (Open Course)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Fingal · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.sandylinks.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Sandy Links Golf Club" data-loc="Mornington Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#59&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Sandy Links Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Mornington · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.racvcapeschanck.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="RACV Cape Schanck Resort" data-loc="Cape Schanck Mornington Peninsula"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#72&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;RACV Cape Schanck Resort&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Cape Schanck · Mornington Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;Surf Coast &amp;amp; Geelong&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.13thbeach.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Thirteenth Beach Golf Links Beach Course" data-loc="Barwon Heads Surf Coast Geelong"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#33&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;13th Beach Golf Links (Beach)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Barwon Heads · Surf Coast&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.13thbeach.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Thirteenth Beach Golf Links Creek Course" data-loc="Barwon Heads Surf Coast Geelong"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#64&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;13th Beach Golf Links (Creek)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Barwon Heads · Surf Coast&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.barwonheads.golf" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Barwon Heads Golf Club" data-loc="Barwon Heads Surf Coast Geelong"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#23&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Barwon Heads Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Barwon Heads · Est. 1907&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.lonsdalelinks.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Lonsdale Links Golf Club" data-loc="Point Lonsdale Bellarine Peninsula Geelong"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#36&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Lonsdale Links Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Point Lonsdale · Bellarine Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.curlewisgolf.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Curlewis Golf Club" data-loc="Curlewis Bellarine Peninsula Geelong"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#62&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Curlewis Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Curlewis · Bellarine Peninsula&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="region-label"&gt;High Country&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a class="course" href="https://www.cathedrallodge.com.au" target="_blank" rel="noopener"</p>
+<p class="p1"><span class="Apple-converted-space">       </span>data-name="Cathedral Lodge Golf Club" data-loc="Thornton High Country Victoria"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank"&gt;#14&lt;/span&gt;&lt;span class="rank-divider"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="course-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-name"&gt;Cathedral Lodge &amp;amp; Golf Club&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="course-loc"&gt;Thornton · High Country&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;span class="ext-icon"&gt;↗&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;!-- /col-public --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;&lt;!-- /columns-wrap --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="no-results" id="no-results"&gt;No courses match your search. Try a different name or region.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Rankings: &lt;a href="https://www.visitvictoria.com/see-and-do/outdoor-and-adventure/golf/golf-courses" target="_blank" rel="noopener"&gt;Australian Golf Digest via Visit Victoria&lt;/a&gt; · 2024/2025 season &amp;nbsp;·&amp;nbsp;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Click any course name to visit their official website and book a tee time.</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const input = document.getElementById('search-input');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const clearBtn = document.getElementById('clear-btn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const countEl = document.getElementById('search-count');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const noResults = document.getElementById('no-results');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const allCourses = document.querySelectorAll('.course');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const allRegions = document.querySelectorAll('.region-label');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const colPrivate = document.getElementById('col-private');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const colPublic<span class="Apple-converted-space">  </span>= document.getElementById('col-public');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function runSearch(q) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>q = q.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearBtn.style.display = q ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let total = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>allCourses.forEach(el =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = (el.dataset.name || '').toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const loc<span class="Apple-converted-space">  </span>= (el.dataset.loc<span class="Apple-converted-space">  </span>|| '').toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const match = !q || name.includes(q) || loc.includes(q);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.classList.toggle('hidden', !match);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (match) total++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// hide region labels if all courses in that section are hidden</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allRegions.forEach(label =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let sibling = label.nextElementSibling;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let anyVisible = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>while (sibling &amp;&amp; !sibling.classList.contains('region-label') &amp;&amp; !sibling.classList.contains('col-header')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (sibling.classList.contains('course') &amp;&amp; !sibling.classList.contains('hidden')) anyVisible = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sibling = sibling.nextElementSibling;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>label.classList.toggle('hidden', !anyVisible);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Show/hide no-results message</p>
+<p class="p1"><span class="Apple-converted-space">    </span>noResults.style.display = (q &amp;&amp; total === 0) ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>countEl.textContent = q ? `${total} course${total !== 1 ? 's' : ''} found` : '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>input.addEventListener('input', () =&gt; runSearch(input.value));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>clearBtn.addEventListener('click', () =&gt; { input.value = ''; runSearch(''); input.focus(); });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Mobile tab switching</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tabBtns = document.querySelectorAll('.tab-btn');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tabBtns.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tabBtns.forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tab = btn.dataset.tab;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>colPrivate.classList.toggle('mobile-hidden', tab !== 'private');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>colPublic.classList.toggle('mobile-hidden',<span class="Apple-converted-space">  </span>tab !== 'public');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
