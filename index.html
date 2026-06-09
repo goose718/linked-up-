@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Golf Courses in Victoria, Australia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --fairway: #1a3a24;
+    --rough:   #2d5a3d;
+    --sand:    #e8dcc8;
+    --flag:    #c8a84b;
+    --sky:     #f5f2ec;
+    --text:    #1c1c1c;
+    --muted:   #6b6659;
+    --white:   #ffffff;
+  }
+
+  body {
+    background: var(--sky);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--fairway);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg,
+      rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px,
+      transparent 1px, transparent 40px);
+  }
+  .flag-stripe {
+    display: inline-block;
+    width: 3px; height: 44px;
+    background: var(--flag);
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 5vw, 3.4rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--flag); }
+  header p {
+    margin-top: 10px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .source-tag {
+    display: inline-block;
+    margin-top: 18px;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--flag);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    max-width: 660px;
+    margin: 36px auto 0;
+    padding: 0 20px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border: 2px solid var(--sand);
+    border-radius: 8px;
+    padding: 0 16px;
+    gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus-within { border-color: var(--flag); }
+  .search-box svg { color: var(--muted); flex-shrink: 0; }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    padding: 14px 0;
+  }
+  .search-box input::placeholder { color: #aaa; }
+  #clear-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 1.2rem; padding: 4px;
+    display: none;
+  }
+  .search-count {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-height: 18px;
+  }
+  .no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  /* ── TAB SWITCHER (mobile) ── */
+  .tab-switcher {
+    display: none;
+    max-width: 660px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    gap: 8px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 11px;
+    border: 2px solid var(--sand);
+    background: var(--white);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--fairway);
+    border-color: var(--fairway);
+    color: var(--white);
+  }
+
+  /* ── COLUMNS LAYOUT ── */
+  .columns-wrap {
+    max-width: 1260px;
+    margin: 32px auto 0;
+    padding: 0 20px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .column {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  .col-header {
+    padding: 18px 22px 14px;
+    border-bottom: 2px solid var(--sand);
+  }
+  .col-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--fairway);
+  }
+  .col-header .col-badge {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .col-header .badge-private {
+    background: rgba(26,58,36,0.1);
+    color: var(--fairway);
+  }
+  .col-header .badge-public {
+    background: rgba(200,168,75,0.15);
+    color: #8a6c1a;
+  }
+
+  /* ── REGION LABEL inside column ── */
+  .region-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--flag);
+    margin: 18px 22px 4px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  /* ── COURSE ROW ── */
+  .course {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.12s;
+    border-bottom: 1px solid #f0ece3;
+  }
+  .course:last-of-type { border-bottom: none; }
+  .course:hover { background: #f7f3ea; }
+  .course:hover .course-name {
+    color: var(--rough);
+    text-decoration: underline;
+    text-decoration-color: var(--flag);
+  }
+
+  .rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--flag);
+    min-width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .rank-divider {
+    width: 1px; height: 24px;
+    background: var(--sand);
+    flex-shrink: 0;
+  }
+  .course-info { flex: 1; min-width: 0; }
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--fairway);
+  }
+  .course-loc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .ext-icon {
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  .course:hover .ext-icon { opacity: 1; }
+
+  /* top-5 gold highlight */
+  .course.top5 {
+    background: rgba(200,168,75,0.06);
+    border-left: 3px solid var(--flag);
+    padding-left: 19px;
+  }
+
+  /* hidden by search */
+  .course.hidden { display: none; }
+  .region-label.hidden { display: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    padding: 20px 20px 48px;
+    border-top: 1px solid var(--sand);
+  }
+  footer a { color: var(--rough); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .tab-switcher { display: flex; }
+    .columns-wrap { grid-template-columns: 1fr; gap: 0; padding: 16px 12px 60px; }
+    .column { border-radius: 8px; margin-bottom: 16px; }
+    .column.mobile-hidden { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag-stripe"></div>
+  <h1>Top Golf Courses<br>in <span>Victoria</span></h1>
+  <p>Ranked in Australia's Top 100 · 2024 / 2025</p>
+  <div class="source-tag">Australian Golf Digest Rankings</div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="search-input" placeholder="Search courses, regions, locations…" autocomplete="off">
+    <button id="clear-btn" title="Clear">✕</button>
+  </div>
+  <div class="search-count" id="search-count"></div>
+</div>
+
+<!-- MOBILE TAB SWITCHER -->
+<div class="tab-switcher">
+  <button class="tab-btn active" data-tab="private">🔒 Private</button>
+  <button class="tab-btn" data-tab="public">🌿 Public Access</button>
+</div>
+
+<!-- COLUMNS -->
+<div class="columns-wrap">
+
+  <!-- ══════════════ PRIVATE COLUMN ══════════════ -->
+  <div class="column" id="col-private">
+    <div class="col-header">
+      <h2>Private Courses</h2>
+      <span class="col-badge badge-private">Members &amp; invited guests only</span>
+    </div>
+
+    <div class="region-label">Melbourne Sandbelt</div>
+
+    <a class="course top5" href="https://www.royalmelbourne.com.au" target="_blank" rel="noopener"
+       data-name="Royal Melbourne Golf Club West" data-loc="Black Rock Melbourne Sandbelt">
+      <span class="rank">#2</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Royal Melbourne GC (West)</div>
+        <div class="course-loc">Black Rock · MacKenzie design, 1926</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course top5" href="https://www.kingstonheath.com.au" target="_blank" rel="noopener"
+       data-name="Kingston Heath Golf Club" data-loc="Cheltenham Melbourne Sandbelt">
+      <span class="rank">#3</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Kingston Heath Golf Club</div>
+        <div class="course-loc">Cheltenham · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course top5" href="https://www.victoriagolf.com.au" target="_blank" rel="noopener"
+       data-name="Victoria Golf Club" data-loc="Cheltenham Melbourne Sandbelt">
+      <span class="rank">#10</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Victoria Golf Club</div>
+        <div class="course-loc">Cheltenham · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.metropolitangolfclub.com.au" target="_blank" rel="noopener"
+       data-name="The Metropolitan Golf Club" data-loc="South Oakleigh Melbourne Sandbelt">
+      <span class="rank">#11</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The Metropolitan Golf Club</div>
+        <div class="course-loc">South Oakleigh · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.yarrayarragolf.com.au" target="_blank" rel="noopener"
+       data-name="Yarra Yarra Golf Club" data-loc="Bentleigh East Melbourne Sandbelt">
+      <span class="rank">#27</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Yarra Yarra Golf Club</div>
+        <div class="course-loc">Bentleigh East · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.woodlandsgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Woodlands Golf Club" data-loc="Mordialloc Melbourne Sandbelt">
+      <span class="rank">#24</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Woodlands Golf Club</div>
+        <div class="course-loc">Mordialloc · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.royalmelbourne.com.au" target="_blank" rel="noopener"
+       data-name="Royal Melbourne Golf Club East" data-loc="Black Rock Melbourne Sandbelt">
+      <span class="rank">#8</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Royal Melbourne GC (East)</div>
+        <div class="course-loc">Black Rock · Melbourne Sandbelt</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.springvalleygolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Spring Valley Golf Club" data-loc="Wheelers Hill Melbourne">
+      <span class="rank">#54</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Spring Valley Golf Club</div>
+        <div class="course-loc">Wheelers Hill · Melbourne</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.riverdalegolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Riversdale Golf Club" data-loc="Camberwell Melbourne">
+      <span class="rank">#92</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Riversdale Golf Club</div>
+        <div class="course-loc">Camberwell · Melbourne</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <div class="region-label">Mornington Peninsula</div>
+
+    <a class="course top5" href="https://www.peninsulakingswood.com.au" target="_blank" rel="noopener"
+       data-name="Peninsula Kingswood Country Golf Club North" data-loc="Frankston Mornington Peninsula">
+      <span class="rank">#5</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Peninsula Kingswood CGC (North)</div>
+        <div class="course-loc">Frankston · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.peninsulakingswood.com.au" target="_blank" rel="noopener"
+       data-name="Peninsula Kingswood Country Golf Club South" data-loc="Frankston Mornington Peninsula">
+      <span class="rank">#15</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Peninsula Kingswood CGC (South)</div>
+        <div class="course-loc">Frankston · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.portseagolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Portsea Golf Club" data-loc="Portsea Mornington Peninsula">
+      <span class="rank">#49</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Portsea Golf Club</div>
+        <div class="course-loc">Portsea · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.sorrentogolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Sorrento Golf Club" data-loc="Sorrento Mornington Peninsula">
+      <span class="rank">#56</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Sorrento Golf Club</div>
+        <div class="course-loc">Sorrento · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.rosebudgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Rosebud Golf Club North" data-loc="Rosebud Mornington Peninsula">
+      <span class="rank">#67</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Rosebud Golf Club (North)</div>
+        <div class="course-loc">Rosebud · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <div class="region-label">South West Coast</div>
+
+    <a class="course" href="https://www.portfairygolf.com.au" target="_blank" rel="noopener"
+       data-name="Port Fairy Golf Links" data-loc="Port Fairy South West Coast">
+      <span class="rank">#50</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Port Fairy Golf Links</div>
+        <div class="course-loc">Port Fairy · South West Coast</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.warrnamboolGolfClub.com.au" target="_blank" rel="noopener"
+       data-name="Warrnambool Golf Club" data-loc="Warrnambool South West Coast">
+      <span class="rank">#93</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Warrnambool Golf Club</div>
+        <div class="course-loc">Warrnambool · South West Coast</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <div class="region-label">Melbourne Metro</div>
+
+    <a class="course" href="https://www.sanctuarylakesgolf.com.au" target="_blank" rel="noopener"
+       data-name="Sanctuary Lakes Golf Club" data-loc="Point Cook Melbourne West">
+      <span class="rank">#74</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Sanctuary Lakes Golf Club</div>
+        <div class="course-loc">Point Cook · Melbourne West</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.blackbullgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="Black Bull Golf Club" data-loc="Pakenham Outer East Melbourne">
+      <span class="rank">#75</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Black Bull Golf Club</div>
+        <div class="course-loc">Pakenham · Outer East Melbourne</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.theheritagegolf.com.au" target="_blank" rel="noopener"
+       data-name="The Heritage Golf Country Club Henley" data-loc="Chirnside Park Yarra Valley">
+      <span class="rank">#77</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The Heritage G&amp;CC (Henley)</div>
+        <div class="course-loc">Chirnside Park · Yarra Valley</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.settlersrun.com.au" target="_blank" rel="noopener"
+       data-name="Settlers Run Golf Country Club" data-loc="Cranbourne North Melbourne">
+      <span class="rank">#79</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Settlers Run G&amp;CC</div>
+        <div class="course-loc">Cranbourne North · Melbourne</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.theheritagegolf.com.au" target="_blank" rel="noopener"
+       data-name="The Heritage Golf Country Club St John" data-loc="Chirnside Park Yarra Valley">
+      <span class="rank">#85</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The Heritage G&amp;CC (St John)</div>
+        <div class="course-loc">Chirnside Park · Yarra Valley</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+  </div><!-- /col-private -->
+
+
+  <!-- ══════════════ PUBLIC COLUMN ══════════════ -->
+  <div class="column" id="col-public">
+    <div class="col-header">
+      <h2>Public Access Courses</h2>
+      <span class="col-badge badge-public">Open to all golfers — book online</span>
+    </div>
+
+    <div class="region-label">Mornington Peninsula</div>
+
+    <a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="The National Golf Club Moonah" data-loc="Cape Schanck Mornington Peninsula">
+      <span class="rank">#12</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The National GC (Moonah)</div>
+        <div class="course-loc">Cape Schanck · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="The National Golf Club Gunnamatta" data-loc="Cape Schanck Mornington Peninsula">
+      <span class="rank">#16</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The National GC (Gunnamatta)</div>
+        <div class="course-loc">Cape Schanck · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course top5" href="https://www.thenationalgolfclub.com.au" target="_blank" rel="noopener"
+       data-name="The National Golf Club Old Course" data-loc="Cape Schanck Mornington Peninsula">
+      <span class="rank">#19</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The National GC (Old)</div>
+        <div class="course-loc">Cape Schanck · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course top5" href="https://www.standrewsbeach.com.au" target="_blank" rel="noopener"
+       data-name="St Andrews Beach Golf Course" data-loc="Fingal Mornington Peninsula">
+      <span class="rank">#25</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">St Andrews Beach Golf Course</div>
+        <div class="course-loc">Fingal · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.thedunes.com.au" target="_blank" rel="noopener"
+       data-name="The Dunes Golf Links" data-loc="Rye Mornington Peninsula">
+      <span class="rank">#26</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">The Dunes Golf Links</div>
+        <div class="course-loc">Rye · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.moonahlinks.com.au" target="_blank" rel="noopener"
+       data-name="Moonah Links Golf Club Legends Course" data-loc="Fingal Mornington Peninsula">
+      <span class="rank">#45</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Moonah Links GC (Legends)</div>
+        <div class="course-loc">Fingal · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.moonahlinks.com.au" target="_blank" rel="noopener"
+       data-name="Moonah Links Golf Club Open Course" data-loc="Fingal Mornington Peninsula">
+      <span class="rank">#48</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Moonah Links GC (Open Course)</div>
+        <div class="course-loc">Fingal · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.sandylinks.com.au" target="_blank" rel="noopener"
+       data-name="Sandy Links Golf Club" data-loc="Mornington Mornington Peninsula">
+      <span class="rank">#59</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Sandy Links Golf Club</div>
+        <div class="course-loc">Mornington · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.racvcapeschanck.com.au" target="_blank" rel="noopener"
+       data-name="RACV Cape Schanck Resort" data-loc="Cape Schanck Mornington Peninsula">
+      <span class="rank">#72</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">RACV Cape Schanck Resort</div>
+        <div class="course-loc">Cape Schanck · Mornington Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <div class="region-label">Surf Coast &amp; Geelong</div>
+
+    <a class="course" href="https://www.13thbeach.com.au" target="_blank" rel="noopener"
+       data-name="Thirteenth Beach Golf Links Beach Course" data-loc="Barwon Heads Surf Coast Geelong">
+      <span class="rank">#33</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">13th Beach Golf Links (Beach)</div>
+        <div class="course-loc">Barwon Heads · Surf Coast</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.13thbeach.com.au" target="_blank" rel="noopener"
+       data-name="Thirteenth Beach Golf Links Creek Course" data-loc="Barwon Heads Surf Coast Geelong">
+      <span class="rank">#64</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">13th Beach Golf Links (Creek)</div>
+        <div class="course-loc">Barwon Heads · Surf Coast</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.barwonheads.golf" target="_blank" rel="noopener"
+       data-name="Barwon Heads Golf Club" data-loc="Barwon Heads Surf Coast Geelong">
+      <span class="rank">#23</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Barwon Heads Golf Club</div>
+        <div class="course-loc">Barwon Heads · Est. 1907</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.lonsdalelinks.com.au" target="_blank" rel="noopener"
+       data-name="Lonsdale Links Golf Club" data-loc="Point Lonsdale Bellarine Peninsula Geelong">
+      <span class="rank">#36</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Lonsdale Links Golf Club</div>
+        <div class="course-loc">Point Lonsdale · Bellarine Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <a class="course" href="https://www.curlewisgolf.com.au" target="_blank" rel="noopener"
+       data-name="Curlewis Golf Club" data-loc="Curlewis Bellarine Peninsula Geelong">
+      <span class="rank">#62</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Curlewis Golf Club</div>
+        <div class="course-loc">Curlewis · Bellarine Peninsula</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+    <div class="region-label">High Country</div>
+
+    <a class="course" href="https://www.cathedrallodge.com.au" target="_blank" rel="noopener"
+       data-name="Cathedral Lodge Golf Club" data-loc="Thornton High Country Victoria">
+      <span class="rank">#14</span><span class="rank-divider"></span>
+      <div class="course-info">
+        <div class="course-name">Cathedral Lodge &amp; Golf Club</div>
+        <div class="course-loc">Thornton · High Country</div>
+      </div><span class="ext-icon">↗</span>
+    </a>
+
+  </div><!-- /col-public -->
+
+</div><!-- /columns-wrap -->
+
+<div class="no-results" id="no-results">No courses match your search. Try a different name or region.</div>
+
+<footer>
+  Rankings: <a href="https://www.visitvictoria.com/see-and-do/outdoor-and-adventure/golf/golf-courses" target="_blank" rel="noopener">Australian Golf Digest via Visit Victoria</a> · 2024/2025 season &nbsp;·&nbsp;
+  Click any course name to visit their official website and book a tee time.
+</footer>
+
+<script>
+  const input = document.getElementById('search-input');
+  const clearBtn = document.getElementById('clear-btn');
+  const countEl = document.getElementById('search-count');
+  const noResults = document.getElementById('no-results');
+  const allCourses = document.querySelectorAll('.course');
+  const allRegions = document.querySelectorAll('.region-label');
+  const colPrivate = document.getElementById('col-private');
+  const colPublic  = document.getElementById('col-public');
+
+  function runSearch(q) {
+    q = q.trim().toLowerCase();
+    clearBtn.style.display = q ? 'block' : 'none';
+    let total = 0;
+
+    allCourses.forEach(el => {
+      const name = (el.dataset.name || '').toLowerCase();
+      const loc  = (el.dataset.loc  || '').toLowerCase();
+      const match = !q || name.includes(q) || loc.includes(q);
+      el.classList.toggle('hidden', !match);
+      if (match) total++;
+    });
+
+    // hide region labels if all courses in that section are hidden
+    allRegions.forEach(label => {
+      let sibling = label.nextElementSibling;
+      let anyVisible = false;
+      while (sibling && !sibling.classList.contains('region-label') && !sibling.classList.contains('col-header')) {
+        if (sibling.classList.contains('course') && !sibling.classList.contains('hidden')) anyVisible = true;
+        sibling = sibling.nextElementSibling;
+      }
+      label.classList.toggle('hidden', !anyVisible);
+    });
+
+    // Show/hide no-results message
+    noResults.style.display = (q && total === 0) ? 'block' : 'none';
+    countEl.textContent = q ? `${total} course${total !== 1 ? 's' : ''} found` : '';
+  }
+
+  input.addEventListener('input', () => runSearch(input.value));
+  clearBtn.addEventListener('click', () => { input.value = ''; runSearch(''); input.focus(); });
+
+  // Mobile tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      colPrivate.classList.toggle('mobile-hidden', tab !== 'private');
+      colPublic.classList.toggle('mobile-hidden',  tab !== 'public');
+    });
+  });
+</script>
+
+</body>
+</html>
